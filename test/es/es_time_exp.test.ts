@@ -173,3 +173,39 @@ test("Test - Random date + time expression", function () {
         expect(result.text).toBe(text);
     });
 });
+
+test("Test - Range joined by 'a'", function () {
+    testSingleCase(chrono.es, "Abierto de 8 a 10", new Date(2012, 7, 10), (result) => {
+        expect(result.index).toBe(8);
+        expect(result.text).toBe("de 8 a 10");
+        expect(result.start).toBeDate(new Date(2012, 7, 10, 8));
+        expect(result.end).toBeDate(new Date(2012, 7, 10, 10));
+    });
+
+    testSingleCase(chrono.es, "de 14:00 a 16:00", new Date(2012, 7, 10), (result, text) => {
+        expect(result.text).toBe(text);
+        expect(result.start).toBeDate(new Date(2012, 7, 10, 14));
+        expect(result.end).toBeDate(new Date(2012, 7, 10, 16));
+    });
+
+    testSingleCase(chrono.es, "de las 9:30 a las 18:00", new Date(2012, 7, 10), (result) => {
+        expect(result.index).toBe(3);
+        expect(result.text).toBe("las 9:30 a las 18:00");
+        expect(result.start).toBeDate(new Date(2012, 7, 10, 9, 30));
+        expect(result.end).toBeDate(new Date(2012, 7, 10, 18));
+    });
+
+    testSingleCase(chrono.es, "10 de agosto de 2012 de 14 a 16", new Date(2012, 7, 1), (result, text) => {
+        expect(result.text).toBe(text);
+        expect(result.start).toBeDate(new Date(2012, 7, 10, 14));
+        expect(result.end).toBeDate(new Date(2012, 7, 10, 16));
+    });
+});
+
+test("Test - Single 'a' as AM", function () {
+    testSingleCase(chrono.es, "de 8a a 10a", new Date(2012, 7, 10), (result, text) => {
+        expect(result.text).toBe(text);
+        expect(result.start).toBeDate(new Date(2012, 7, 10, 8));
+        expect(result.end).toBeDate(new Date(2012, 7, 10, 10));
+    });
+});
